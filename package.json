@@ -1,0 +1,65 @@
+{
+  "name": "kanban-panel",
+  "version": "0.1.0",
+  "description": "A personal kanban board docked to the top of your screen (Windows)",
+  "main": "main.js",
+  "author": "Kanban Panel contributors",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node scripts/test-all.js",
+    "test:unit": "node --test tests/*.test.js",
+    "screenshots": "node scripts/screenshots.js",
+    "prebuild:win": "node scripts/make-icon.js",
+    "build:win": "electron-builder --win --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^44.0.0",
+    "electron-builder": "^26.15.7"
+  },
+  "build": {
+    "appId": "local.kanbanpanel.app",
+    "productName": "Kanban Panel",
+    "copyright": "Copyright © 2026 Kanban Panel contributors",
+    "electronLanguages": [
+      "en-US",
+      "zh-CN"
+    ],
+    "compression": "maximum",
+    "asar": false,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "main/**/*",
+      "preload.js",
+      "renderer/**/*",
+      "scripts/add-card.js",
+      "package.json",
+      "LICENSE",
+      "NOTICE.md"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "zip"
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "KanbanPanel-${version}-win-x64.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "KanbanPanel-Setup-${version}-x64.${ext}",
+      "shortcutName": "Kanban Panel",
+      "multiLanguageInstaller": true,
+      "installerLanguages": [
+        "en_US",
+        "zh_CN"
+      ]
+    }
+  }
+}

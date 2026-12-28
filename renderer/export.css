@@ -1,0 +1,73 @@
+/* Export poster (export.html). Colours, radii and blur come from the theme tokens in styles.css;
+   the board inside is the app's own markup, minus the controls. */
+html, body.export { height: auto; overflow: visible; }
+body.export { background: var(--panel-grad-bottom); }
+
+.poster {
+  --poster-col-w: 264px;
+  position: relative; isolation: isolate; overflow: hidden;
+  width: max-content; min-width: 920px;
+  padding: 44px 48px 28px;
+  background: linear-gradient(160deg, var(--panel-grad-top) 0%, var(--panel-grad-bottom) 100%);
+  color: var(--text-1);
+}
+.poster::before, .poster::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.poster::before {
+  background:
+    radial-gradient(ellipse 55% 45% at 6% 0%, var(--glow-1), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 96% 2%, var(--glow-2), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 60% 104%, var(--glow-3), transparent 70%);
+}
+.poster::after { background-image: var(--noise); opacity: var(--noise-opacity); mix-blend-mode: var(--noise-blend); }
+
+/* header */
+.poster-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; margin-bottom: 22px; }
+.poster-kicker {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-3);
+}
+.poster-mark { display: inline-flex; gap: 2px; align-items: flex-start; height: 12px; }
+.poster-mark i { width: 3px; border-radius: 1px; background: var(--accent); }
+.poster-mark i:nth-child(1) { height: 12px; }
+.poster-mark i:nth-child(2) { height: 8px; }
+.poster-mark i:nth-child(3) { height: 4px; }
+.poster-tag {
+  padding: 1px 8px; border-radius: var(--r-pill); letter-spacing: normal; text-transform: none; font-weight: 500;
+  background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent);
+}
+.poster-title { margin: 10px 0 0; font-size: 34px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; }
+.poster-date { margin-top: 6px; font-size: 14px; color: var(--text-2); }
+
+.poster-stats { display: flex; gap: 10px; }
+.stat {
+  min-width: 92px; padding: 12px 16px 11px; border-radius: 14px;
+  background: var(--surface-1); border: 1px solid var(--hairline-soft);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  backdrop-filter: blur(var(--blur-sm)) saturate(140%);
+}
+.stat-value { font-size: 24px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stat-label { margin-top: 4px; font-size: 12px; color: var(--text-3); white-space: nowrap; }
+.stat.ok .stat-value { color: var(--ok); }
+.stat.warn .stat-value { color: var(--warn-text); }
+.stat.danger .stat-value { color: var(--danger-text); }
+
+.poster-progress { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+.poster-bar { flex: 1; height: 6px; border-radius: var(--r-pill); background: var(--chip-bg); overflow: hidden; }
+.poster-bar > span { display: block; height: 100%; width: var(--pct, 0%); border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--ok)); }
+.poster-pct { font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* the board: fixed column width, no controls */
+.poster .grid { grid-template-columns: repeat(var(--cols, 4), var(--poster-col-w)); }
+.poster .col-head { position: static; }
+.poster .quick-add, .poster .mini-btn { display: none; }
+.poster .cell { min-height: 52px; }
+.poster .card, .poster .lane-toggle { cursor: default; }
+.poster .weather, .poster .weather * { animation: none; } /* a still: rain drops and sun rays at rest */
+
+/* footer */
+.poster-foot {
+  display: flex; justify-content: space-between; gap: 24px;
+  margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--hairline-soft);
+  font-size: 12px; color: var(--text-4);
+}
+.poster-brand { font-weight: 600; color: var(--text-3); }

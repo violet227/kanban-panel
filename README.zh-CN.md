@@ -56,7 +56,7 @@
 
 ## 下载
 
-在 [Releases](https://github.com/qcom-szk/kanban-panel/releases) 查看 Windows 安装包。64 位 Intel / AMD 电脑选 x64，Windows on Arm 电脑选 ARM64。若还没有可下载的版本，请参照[从源码运行](#从源码运行)。
+在 [Releases](https://github.com/violet227/kanban-panel/releases) 查看 Windows 安装包。64 位 Intel / AMD 电脑选 x64，Windows on Arm 电脑选 ARM64。若还没有可下载的版本，请参照[从源码运行](#从源码运行)。
 
 | 文件 | 说明 |
 |---|---|

@@ -57,7 +57,7 @@ The collapsed strip, with a pomodoro running and today's cards on its mini cloth
 
 ## Download
 
-Check [Releases](https://github.com/qcom-szk/kanban-panel/releases) for Windows packages. Choose x64 for a 64-bit Intel or AMD PC, or ARM64 for a Windows on Arm PC.
+Check [Releases](https://github.com/violet227/kanban-panel/releases) for Windows packages. Choose x64 for a 64-bit Intel or AMD PC, or ARM64 for a Windows on Arm PC.
 If no packages are available, see [Build from source](#build-from-source).
 
 | File | What it is |

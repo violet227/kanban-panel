@@ -145,7 +145,8 @@ npm start            # 运行
 npm test             # 单元测试 + 两轮 Electron 冒烟测试（截图在 tests/_shots/）
 npm run test:unit    # 只跑单元测试
 npm run screenshots  # 用演示数据重新生成 docs/images/ 下的截图（会短暂弹出窗口）
-npm run build:win    # 打包到 dist/：安装版 exe + 免安装 zip
+npm run build:win         # x64 安装版和免安装 ZIP
+npm run build:win:arm64   # ARM64 安装版
 ```
 
 npm 11 默认不执行依赖的安装脚本，`npm install` 之后 Electron 本体可能没下载下来（`node_modules/electron/dist` 不存在），这时手动补一次：`node node_modules/electron/install.js`。在国内下载慢的话，先设置 `ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/`；打包时再加上 `ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-builder-binaries/`。

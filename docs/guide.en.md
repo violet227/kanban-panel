@@ -152,7 +152,8 @@ npm start            # run
 npm test             # unit tests + the two-phase Electron smoke test (screenshots in tests/_shots/)
 npm run test:unit    # unit tests only
 npm run screenshots  # regenerate the screenshots in docs/images/ from demo data (shows a window briefly)
-npm run build:win    # package into dist/: installer exe + zip
+npm run build:win         # x64 installer and portable ZIP
+npm run build:win:arm64   # ARM64 installer
 ```
 
 npm 11 does not run dependencies' install scripts by default, so after `npm install` the Electron

@@ -56,12 +56,13 @@
 
 ## 下载
 
-在 [Releases](https://github.com/qcom-szk/kanban-panel/releases) 查看适用于 Windows 10 / 11（64 位）的安装包。若还没有可下载的版本，请参照[从源码运行](#从源码运行)。
+在 [Releases](https://github.com/qcom-szk/kanban-panel/releases) 查看 Windows 安装包。64 位 Intel / AMD 电脑选 x64，Windows on Arm 电脑选 ARM64。若还没有可下载的版本，请参照[从源码运行](#从源码运行)。
 
 | 文件 | 说明 |
 |---|---|
-| `KanbanPanel-Setup-<版本>-x64.exe` | 安装版（推荐）：可选安装位置，带开始菜单和桌面快捷方式 |
-| `KanbanPanel-<版本>-win-x64.zip` | 免安装版：解压到一个文件夹，运行里面的 `Kanban Panel.exe` |
+| `KanbanPanel-Setup-<版本>-x64.exe` | x64 安装版 |
+| `KanbanPanel-Setup-<版本>-arm64.exe` | ARM64 安装版 |
+| `KanbanPanel-<版本>-win-x64.zip` | x64 免安装版：解压后运行 `Kanban Panel.exe` |
 
 安装包没有代码签名，Windows 可能提示「Windows 已保护你的电脑」，点「更多信息 → 仍要运行」即可。
 
@@ -108,7 +109,8 @@ node add-card.js --title "准备周会材料" --column "今天要做" --subtask 
 npm install
 npm start            # 运行
 npm test             # 单元测试 + Electron 冒烟测试
-npm run build:win    # 打包到 dist/：安装版 exe + 免安装 zip
+npm run build:win         # x64 安装版和免安装 ZIP
+npm run build:win:arm64   # ARM64 安装版
 ```
 
 在国内下载 Electron 慢的话，先设置 `ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/`。代码结构见[使用指南 · 开发](docs/guide.md#开发)。

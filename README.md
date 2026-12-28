@@ -57,13 +57,14 @@ The collapsed strip, with a pomodoro running and today's cards on its mini cloth
 
 ## Download
 
-Check [Releases](https://github.com/qcom-szk/kanban-panel/releases) for Windows 10 or 11 (64-bit) packages.
+Check [Releases](https://github.com/qcom-szk/kanban-panel/releases) for Windows packages. Choose x64 for a 64-bit Intel or AMD PC, or ARM64 for a Windows on Arm PC.
 If no packages are available, see [Build from source](#build-from-source).
 
 | File | What it is |
 |---|---|
-| `KanbanPanel-Setup-<version>-x64.exe` | Installer (recommended): choose where to install; adds Start menu and desktop shortcuts |
-| `KanbanPanel-<version>-win-x64.zip` | No install: unzip into a folder and run `Kanban Panel.exe` |
+| `KanbanPanel-Setup-<version>-x64.exe` | x64 installer |
+| `KanbanPanel-Setup-<version>-arm64.exe` | ARM64 installer |
+| `KanbanPanel-<version>-win-x64.zip` | x64 portable: unzip into a folder and run `Kanban Panel.exe` |
 
 The installer is not code-signed, so Windows may say "Windows protected your PC". Click
 **More info → Run anyway**.
@@ -114,7 +115,8 @@ Requires Node.js 22 or later.
 npm install
 npm start            # run
 npm test             # unit tests + Electron smoke test
-npm run build:win    # package into dist/: installer exe + zip
+npm run build:win         # x64 installer and portable ZIP
+npm run build:win:arm64   # ARM64 installer
 ```
 
 See [User guide · Development](docs/guide.en.md#development) for how the code is organised.

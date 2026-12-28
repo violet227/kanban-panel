@@ -12,7 +12,9 @@
     "test:unit": "node --test tests/*.test.js",
     "screenshots": "node scripts/screenshots.js",
     "prebuild:win": "node scripts/make-icon.js",
-    "build:win": "electron-builder --win --x64 --publish never"
+    "build:win": "electron-builder --win --x64 --publish never",
+    "prebuild:win:arm64": "node scripts/make-icon.js",
+    "build:win:arm64": "electron-builder --win nsis --arm64 --publish never"
   },
   "devDependencies": {
     "electron": "^44.0.0",
@@ -53,7 +55,7 @@
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
-      "artifactName": "KanbanPanel-Setup-${version}-x64.${ext}",
+      "artifactName": "KanbanPanel-Setup-${version}-${arch}.${ext}",
       "shortcutName": "Kanban Panel",
       "multiLanguageInstaller": true,
       "installerLanguages": [

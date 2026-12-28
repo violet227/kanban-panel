@@ -2,7 +2,7 @@
 
 Personal kanban board for Windows in a top-docked floating window (strip 240×38 at the top of the
 work area → expands to a large board). Electron 44 + plain HTML/CSS/JS, no build step, no framework.
-User-facing docs: `README.md` / `README.en.md` (short, with screenshots) and `docs/guide.md` /
+User-facing docs: `README.md` / `README.zh-CN.md` (short, with screenshots) and `docs/guide.md` /
 `docs/guide.en.md` (full reference); keep the Chinese and English versions in step. Window behaviour
 and the inbox are adapted from [TO-DO Panel](https://github.com/xiaopu-ai/TO-DO-Panel) (MIT, `NOTICE.md`).
 

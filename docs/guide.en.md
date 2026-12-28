@@ -1,6 +1,6 @@
 # User guide
 
-[简体中文](guide.md) · **English** · [Back to README](../README.en.md)
+[简体中文](guide.md) · **English** · [Back to README](../README.md)
 
 - [Expand and collapse](#expand-and-collapse)
 - [Cards](#cards)

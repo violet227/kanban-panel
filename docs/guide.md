@@ -1,6 +1,6 @@
 # 使用指南
 
-**简体中文** · [English](guide.en.md) · [返回 README](../README.md)
+**简体中文** · [English](guide.en.md) · [返回 README](../README.zh-CN.md)
 
 - [展开与收起](#展开与收起)
 - [卡片](#卡片)
